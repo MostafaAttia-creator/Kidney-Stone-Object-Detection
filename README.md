@@ -1,8 +1,11 @@
 # 🩺 Kidney Stone Object Detection (YOLO11 + FastAPI)
 
-![Python](https://img.shields.io/badge/Python-3.12-blue?style=flat-square&logo=python)
-![YOLO11](https://img.shields.io/badge/Model-YOLO11n-red?style=flat-square)
-![FastAPI](https://img.shields.io/badge/API-FastAPI-009688?style=flat-square&logo=fastapi)
+# 🩺 Kidney Stone Object Detection
+
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![OpenCV](https://img.shields.io/badge/OpenCV-Computer%20Vision-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white)
+![YOLO11](https://img.shields.io/badge/YOLO11-Object%20Detection-FF6F00?style=for-the-badge)
+![FastAPI](https://img.shields.io/badge/FastAPI-Web%20App-009688?style=for-the-badge&logo=fastapi&logoColor=white)
 
 An end-to-end AI system for detecting and localizing **Kidney Stones** in medical scan images using **YOLO11**, served via a **FastAPI** REST API and an interactive web interface.
 

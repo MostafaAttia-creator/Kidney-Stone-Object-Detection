@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kidney Stone AI</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+      color: #fafafa;
+      min-height: 100vh;
+      background: linear-gradient(-45deg, #09090b, #450a0a, #18181b, #7f1d1d);
+      background-size: 400% 400%;
+      animation: gradientBG 12s ease infinite;
+      display: flex;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .container {
+      width: 100%;
+      max-width: 980px;
+      background: rgba(9, 9, 11, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(239, 68, 68, 0.18);
+      border-radius: 24px;
+      padding: 2rem;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 1.7rem;
+      background: linear-gradient(90deg, #f87171, #dc2626);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .badge-ai {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #f87171;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .drop-zone {
+      border: 2px dashed rgba(239, 68, 68, 0.45);
+      border-radius: 16px;
+      padding: 2rem;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.02);
+      cursor: pointer;
+      transition: all 0.25s ease;
+      margin-bottom: 1.25rem;
+    }
+    .drop-zone:hover, .drop-zone.dragover {
+      border-color: #ef4444;
+      background: rgba(239, 68, 68, 0.1);
+      transform: translateY(-2px);
+    }
+    .drop-zone p { margin: 0.4rem 0 0; color: #a1a1aa; font-size: 0.9rem; }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.03);
+      padding: 1rem 1.25rem;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 1.5rem;
+    }
+    .slider-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      flex: 1;
+      min-width: 220px;
+    }
+    input[type="range"] {
+      flex: 1;
+      accent-color: #ef4444;
+      cursor: pointer;
+    }
+    .conf-val {
+      background: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      padding: 0.25rem 0.65rem;
+      border-radius: 8px;
+      font-weight: 700;
+      min-width: 52px;
+      text-align: center;
+    }
+    button {
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      color: #fff;
+      border: none;
+      padding: 0.8rem 2rem;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 8px 20px rgba(220, 38, 38, 0.35);
+    }
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(220, 38, 38, 0.55);
+    }
+    button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      min-height: 1.6rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      color: #f87171;
+    }
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 3px solid rgba(248, 113, 113, 0.25);
+      border-top-color: #ef4444;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      display: none;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .error { color: #fb7185; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+    @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+    .panel {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 1rem;
+      text-align: center;
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    .panel h3 {
+      margin: 0 0 0.8rem;
+      font-size: 0.9rem;
+      color: #a1a1aa;
+      letter-spacing: 0.5px;
+    }
+    .panel img {
+      max-width: 100%;
+      max-height: 360px;
+      border-radius: 12px;
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+    @keyframes fadeIn { from { opacity: 0; transform: scale(0.98); } to { opacity: 1; transform: scale(1); } }
+    .detections-list {
+      margin-top: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    .det-chip {
+      padding: 0.45rem 0.9rem;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #f87171;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Kidney Stone AI Detector</h1>
+      <span class="badge-ai">YOLO11 Powered</span>
+    </div>
+
+    <div class="drop-zone" id="dropZone">
+      <strong>اضغط لاختيار صورة أو اسحبها هنا</strong>
+      <p id="fileName">يدعم صور الأشعة (PNG, JPG, JPEG)</p>
+      <input type="file" id="imageInput" accept="image/*" hidden />
+    </div>
+
+    <div class="controls">
+      <div class="slider-wrap">
+        <span>نسبة الثقة:</span>
+        <input type="range" id="confInput" value="0.25" min="0.05" max="0.95" step="0.05" />
+        <span class="conf-val" id="confVal">25%</span>
+      </div>
+      <button id="predictBtn">تحليل الصورة</button>
+    </div>
+
+    <div class="status" id="statusWrap">
+      <div class="spinner" id="spinner"></div>
+      <span id="statusText"></span>
+    </div>
+
+    <div class="grid">
+      <div class="panel">
+        <h3>الصورة الأصلية</h3>
+        <img id="originalPreview" alt="Original" />
+      </div>
+      <div class="panel">
+        <h3>نتيجة الكشف</h3>
+        <img id="resultPreview" alt="Result" />
+      </div>
+    </div>
+
+    <div class="detections-list" id="detectionsList"></div>
+  </div>
+
+  <script>
+    const dropZone = document.getElementById("dropZone");
+    const imageInput = document.getElementById("imageInput");
+    const fileName = document.getElementById("fileName");
+    const confInput = document.getElementById("confInput");
+    const confVal = document.getElementById("confVal");
+    const predictBtn = document.getElementById("predictBtn");
+    const spinner = document.getElementById("spinner");
+    const statusText = document.getElementById("statusText");
+    const originalPreview = document.getElementById("originalPreview");
+    const resultPreview = document.getElementById("resultPreview");
+    const detectionsList = document.getElementById("detectionsList");
+
+    let selectedFile = null;
+
+    confInput.addEventListener("input", () => {
+      confVal.textContent = `${Math.round(confInput.value * 100)}%`;
+    });
+
+    dropZone.addEventListener("click", () => imageInput.click());
+
+    dropZone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      dropZone.classList.add("dragover");
+    });
+
+    dropZone.addEventListener("dragleave", () => dropZone.classList.remove("dragover"));
+
+    dropZone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropZone.classList.remove("dragover");
+      if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
+    });
+
+    imageInput.addEventListener("change", () => {
+      if (imageInput.files.length) handleFile(imageInput.files[0]);
+    });
+
+    function handleFile(file) {
+      selectedFile = file;
+      fileName.textContent = file.name;
+      originalPreview.src = URL.createObjectURL(file);
+      originalPreview.style.display = "block";
+      resultPreview.style.display = "none";
+      detectionsList.innerHTML = "";
+      statusText.className = "";
+      statusText.textContent = "";
+    }
+
+    predictBtn.addEventListener("click", async () => {
+      if (!selectedFile) {
+        statusText.className = "error";
+        statusText.textContent = "يرجى اختيار صورة أولاً.";
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append("file", selectedFile);
+
+      predictBtn.disabled = true;
+      spinner.style.display = "block";
+      statusText.className = "";
+      statusText.textContent = "جاري تحليل الأشعة بالذكاء الاصطناعي...";
+
+      try {
+        const conf = parseFloat(confInput.value) || 0.25;
+        const response = await fetch(`/predict?conf=${conf}`, {
+          method: "POST",
+          body: formData
+        });
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.detail || "حدث خطأ أثناء التحليل");
+        }
+
+        resultPreview.src = data.annotated_image;
+        resultPreview.style.display = "block";
+        statusText.textContent = `تم التحليل بنجاح — عدد الحصوات المكتشفة: ${data.count}`;
+
+        detectionsList.innerHTML = data.detections.length
+          ? data.detections
+              .map((d, i) => `<div class="det-chip">حصوة #${i + 1} — ثقة ${(d.confidence * 100).toFixed(1)}%</div>`)
+              .join("")
+          : `<div class="det-chip">لم يتم العثور على حصوات</div>`;
+      } catch (err) {
+        statusText.className = "error";
+        statusText.textContent = err.message;
+      } finally {
+        spinner.style.display = "none";
+        predictBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

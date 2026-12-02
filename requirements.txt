@@ -1,0 +1,8 @@
+ultralytics
+fastapi
+uvicorn[standard]
+python-multipart
+pillow
+opencv-python-headless
+pytest
+httpx
